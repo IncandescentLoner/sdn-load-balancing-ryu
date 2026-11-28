@@ -1,16 +1,43 @@
-# SDN shortest-path controller
+# SDN Shortest-Path Routing
 
-Reconstructed portfolio lab; not original employer or university code. Use a disposable Ubuntu ARM64 VM.
+Reconstructed educational portfolio project; not original employer or university code.
 
-```sh
+## Architecture
+
+```mermaid
+flowchart TD
+ R[RYU controller] -. OpenFlow 1.3 .-> S1
+ R -.-> S2
+ R -.-> S3
+ R -.-> S4
+ H1[Hosts 1 to 15] --- S1
+ S1 --- S2
+ S1 --- S3
+ S2 --- S4
+ S3 --- S4
+ S4 --- H2[Hosts 16 to 30]
+```
+
+## Quick start
+
+```bash
 sudo apt install -y mininet openvswitch-switch python3-venv
 python3 -m venv .venv
 source .venv/bin/activate
 pip install 'setuptools<58' wheel
 pip install 'eventlet==0.30.2' 'ryu==4.34' networkx --no-build-isolation
 ryu-manager --observe-links --ofp-tcp-listen-port 6653 controller.py
+# Separate terminal: sudo python3 topology.py
 ```
 
-Legacy RYU dependencies may require Python 3.9. Installation not verified. In another terminal run sudo python3 topology.py. Wait for discovery, then test pingall, iperf h1 h30, link s1 s2 down, and repeat. Cleanup: sudo mn -c.
+## Engineering documentation
 
-30-host topology with Dijkstra shortest-path routing and spanning-tree flooding; not traffic-aware load balancing. Runtime validation pending; no throughput claims.
+- [Architecture](docs/architecture.md)
+- [Detailed deployment guide](docs/deployment.md)
+- [Validation and troubleshooting](docs/validation.md)
+
+## Implementation status
+
+Shortest-path controller and topology implemented; traffic-aware balancing and runtime validation pending.
+
+Use only authorized lab environments. No production or measured performance claims.
